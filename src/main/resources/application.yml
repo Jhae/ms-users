@@ -26,6 +26,10 @@ mp:
           offset:
             reset: "earliest"
         topic: "new-user-notif-topic"
+        connector: "smallrye-kafka"
+        # Confluent
+        group:
+          id: "group-notified-new-user-updaters"
 #OpenAPi
   openapi:
     scan:
@@ -35,6 +39,13 @@ mp:
 kafka:
   bootstrap:
     servers: localhost:9092
+  # Confluent
+  security:
+    protocol: SASL_PLAINTEXT
+  sasl:
+    mechanism: PLAIN
+    jaas:
+      config: 'org.apache.kafka.common.security.plain.PlainLoginModule required username="ms-users" password="contrasena";'
 
 
 quarkus:
