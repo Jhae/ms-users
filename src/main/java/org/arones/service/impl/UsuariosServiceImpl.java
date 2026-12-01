@@ -1,5 +1,6 @@
 package org.arones.service.impl;
 
+import io.quarkus.elytron.security.common.BcryptUtil;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -43,6 +44,11 @@ public class UsuariosServiceImpl implements UsuariosService {
         // Se convierte DtoRequest -> Ntt para persistir
         log.info("Se persiste en BD nuevo usuario");
         UsuarioNtt usuarioNtt = usuariosMapper.fromRequestToNtt(usuarioRequestDto);
+
+        if(usuarioRequestDto.getContrasena()!= null && !usuarioRequestDto.getContrasena().isBlank()){
+            usuarioNtt.setContrasena(BcryptUtil.bcryptHash(usuarioRequestDto.getContrasena()));
+        }
+
         usuariosRepository.persist(usuarioNtt);
 
         //Se envia kafka
@@ -62,6 +68,11 @@ public class UsuariosServiceImpl implements UsuariosService {
         // Se convierte DtoRequest -> Ntt para persistir
         log.info("Se persiste en BD nuevo usuario");
         UsuarioNtt usuarioNtt = usuariosMapper.fromRequestToNtt(usuarioRequestDto);
+
+        if(usuarioRequestDto.getContrasena()!= null && !usuarioRequestDto.getContrasena().isBlank()){
+            usuarioNtt.setContrasena(BcryptUtil.bcryptHash(usuarioRequestDto.getContrasena()));
+        }
+
         usuariosRepository.persist(usuarioNtt);
 
         //No se envia kafka
