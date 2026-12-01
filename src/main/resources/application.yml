@@ -26,6 +26,10 @@ mp:
           offset:
             reset: "earliest"
         topic: "new-user-notif-topic"
+        connector: "smallrye-kafka"
+        # Confluent
+        group:
+          id: "group-notified-new-user-updaters"
 #OpenAPi
   openapi:
     scan:
@@ -35,9 +39,20 @@ mp:
 kafka:
   bootstrap:
     servers: localhost:9092
+  # Confluent
+  security:
+    protocol: SASL_PLAINTEXT
+  sasl:
+    mechanism: PLAIN
+    jaas:
+      config: 'org.apache.kafka.common.security.plain.PlainLoginModule required username="ms-users" password="contrasena";'
 
-# ORM: (Helm)
+
 quarkus:
+  application:
+    name: ms-users
+    version: "1.0.0"
+# ORM: (Helm)
   datasource:
     db-kind: postgresql
     username: pguser
@@ -50,6 +65,8 @@ quarkus:
 #  Open APi
   smallrye-openapi:
     path: /q/openapi
+    info-title: "${quarkus.application.name}"
+    info-version: "${quarkus.application.version}"
 
 # Swagger UI (Obligatorio)
   swagger-ui:
@@ -72,20 +89,20 @@ quarkus:
         use-rest-response: true
         use-bean-validation: true
 
-# OpenIDConnect
+  # OpenIDConnect
   oidc:
     client-id: theApp
     auth-server-url: "http://localhost:9090/realms/myrealm"
     credentials:
       secret: KZMJqQauhuuEEI5XtKmwiaUVYcWnOcAuC88h8sETWCSS0VsWP10zEjP1v1ALUvpluU6Vfhdd7kYRW5Yj0t0Lgt
 
-  ### TELEMETRIA
+### TELEMETRIA
 # Para Tempo Grafana (Helm)
   otel:
     sdk:
       disabled: false
     service:
-      name: ms-users
+      name: "${quarkus.application.name}-${quarkus.application.version}"
     enabled: true
     traces:
 #      exporter: "otlp"
@@ -104,11 +121,12 @@ quarkus:
     console:
       format: "%d{yyyy-MM-dd HH:mm:ss,SSS} %-5p [%c.%M] (%t) [traceId=%X{traceId}, spanId=%X{spanId}] %s%e%n"
 
-  # CORS
+# Puerto
   http:
     port: 8080
     root-path: "/operations/ms-users"
     non-application-root-path: "/q"
+# CORS
     cors:
       enabled: true
       origins: "*"
@@ -116,9 +134,4 @@ quarkus:
       exposed-headers: Content-Disposition
       access-control-max-age: 24H
       access-control-allow-credentials: true
-# Key Vault
-#  azure:
-#    keyvault:
-#      secret:
-#        enabled: false
-#        endpoint: http://azure.net
+
