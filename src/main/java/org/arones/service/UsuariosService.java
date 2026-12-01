@@ -1,12 +1,10 @@
 package org.arones.service;
 
-import org.arones.contract.ms.users.model.UsuarioRequestDto;
-import org.arones.contract.ms.users.model.UsuarioResponseDto;
-
-
-
 import java.util.List;
 import java.util.Optional;
+
+import org.arones.contract.ms.users.model.UsuarioRequestDto;
+import org.arones.contract.ms.users.model.UsuarioResponseDto;
 
 public interface UsuariosService {
 

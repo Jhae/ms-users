@@ -1,14 +1,13 @@
 package org.arones.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonInclude;
+import java.time.LocalDateTime;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -34,6 +33,8 @@ public class UsuarioResponseDto {
     @Schema(description = "fecha de creacion del usuario")
     private LocalDateTime updatedAt;
 
-    @Schema(description = "indicador que informa si usuario ya fue notificado al momento de su creacion", examples = {"false"})
+    @Schema(description = "indicador que informa si usuario ya fue notificado al momento " +
+                          "de su creacion",
+            examples = {"false"})
     private Boolean notificado;
 }

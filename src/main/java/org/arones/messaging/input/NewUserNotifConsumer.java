@@ -23,24 +23,22 @@ public class NewUserNotifConsumer {
     @Incoming("new-user-notif-topic-in")
     @Transactional
     public void handleEnvent(String message) throws JsonProcessingException {
-        log.info("Iniciando consumo new-user-notif: message: {}",message);
+        log.info("Iniciando consumo new-user-notif: message: {}", message);
 
-        if(message!= null && !message.contains("OK")){
+        if (message != null && !message.contains("OK")) {
             log.warn("message: {}, no tiene estado OK, omitido", message);
             return;
         }
 
-        JsonNode json = objectMapper.readTree(message);
-        Long idUsuario = json.has("idUsuario")? json.get("idUsuario").asLong(): null;
-        if(idUsuario == null){
+        final JsonNode json = objectMapper.readTree(message);
+        final Long idUsuario = json.has("idUsuario") ? json.get("idUsuario").asLong() : null;
+        if (idUsuario == null) {
             log.error("Error no se tiene idUsuario");
             throw new RuntimeException("No se puede procesar evento, ya que no posee idUsuario");
         }
 
         usuariosService.actualizarUsuarioNotificado(idUsuario);
         log.info("Fin consumo new-user-notif");
-
-
     }
 
 }

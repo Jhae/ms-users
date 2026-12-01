@@ -1,4 +1,6 @@
 package org.arones.controller;
+import java.util.HashMap;
+import java.util.Map;
 
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
@@ -12,8 +14,6 @@ import org.eclipse.microprofile.openapi.annotations.media.Content;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponses;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
-import java.util.HashMap;
-import java.util.Map;
 
 @Path("/env")
 @Tag(name = "Controller Helm", description = "Controller para pruebas de Chart")
@@ -28,17 +28,18 @@ public class EnvController {
 
     @GET
     @Produces(value = MediaType.APPLICATION_JSON)
-    @Operation( summary = "Consultar nombre de App", description = "Devuelve el nombre de la APP configurada en cada ambiente")
+    @Operation( summary = "Consultar nombre de App",
+                description = "Devuelve el nombre de la APP configurada en cada ambiente")
     @APIResponses(value = {
             @APIResponse(responseCode = "200",
             description = "El nombre de la APP",
             content = @Content(mediaType = MediaType.APPLICATION_JSON))})
-    public Response consutlarNombreApp(){
+    public Response consutlarNombreApp() {
 
-        Map<String,String> res = new HashMap<>();
-        res.put("nombreApp",appNombre);
-        res.put("Alias",appAlias);
-        res.put("AliasPersonlizado",customAlias);
+        final Map<String, String> res = new HashMap<>();
+        res.put("nombreApp", appNombre);
+        res.put("Alias", appAlias);
+        res.put("AliasPersonlizado", customAlias);
 
         return Response.status(Response.Status.OK)
                 .entity(res)

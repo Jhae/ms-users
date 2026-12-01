@@ -2,11 +2,11 @@ package org.arones.mapper;
 
 import com.ms.users.events.CreatedNewUserEvent;
 import org.arones.contract.ms.users.model.UsuarioRequestDto;
+import org.arones.contract.ms.users.model.UsuarioResponseDto;
 import org.arones.model.UsuarioNtt;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
-import org.arones.contract.ms.users.model.UsuarioResponseDto;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.JAKARTA)
 public interface UsuariosMapper {

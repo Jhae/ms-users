@@ -1,5 +1,8 @@
 package org.arones.service.impl;
 
+import java.util.List;
+import java.util.Optional;
+
 import io.quarkus.elytron.security.common.BcryptUtil;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -8,15 +11,13 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.arones.contract.ms.users.model.UsuarioRequestDto;
+import org.arones.contract.ms.users.model.UsuarioResponseDto;
 import org.arones.mapper.UsuariosMapper;
 import org.arones.messaging.output.NewUserProducer;
 import org.arones.model.UsuarioNtt;
 import org.arones.repository.UsuariosRepository;
 import org.arones.service.UsuariosService;
-import org.arones.contract.ms.users.model.UsuarioResponseDto;
 
-import java.util.List;
-import java.util.Optional;
 
 @ApplicationScoped
 @Slf4j
@@ -43,9 +44,10 @@ public class UsuariosServiceImpl implements UsuariosService {
 
         // Se convierte DtoRequest -> Ntt para persistir
         log.info("Se persiste en BD nuevo usuario");
-        UsuarioNtt usuarioNtt = usuariosMapper.fromRequestToNtt(usuarioRequestDto);
+        final UsuarioNtt usuarioNtt = usuariosMapper.fromRequestToNtt(usuarioRequestDto);
 
-        if(usuarioRequestDto.getContrasena()!= null && !usuarioRequestDto.getContrasena().isBlank()){
+        if (usuarioRequestDto.getContrasena() != null
+                && !usuarioRequestDto.getContrasena().isBlank()) {
             usuarioNtt.setContrasena(BcryptUtil.bcryptHash(usuarioRequestDto.getContrasena()));
         }
 
@@ -54,7 +56,7 @@ public class UsuariosServiceImpl implements UsuariosService {
         //Se envia kafka
         newUserProducer.sendEvent(usuarioNtt);
         // Se retorna datos a Controller
-        UsuarioResponseDto usuarioResponseDto = usuariosMapper.fromNttToDto(usuarioNtt);
+        final UsuarioResponseDto usuarioResponseDto = usuariosMapper.fromNttToDto(usuarioNtt);
 
         return Optional.of(usuarioResponseDto);
     }
@@ -67,9 +69,10 @@ public class UsuariosServiceImpl implements UsuariosService {
 
         // Se convierte DtoRequest -> Ntt para persistir
         log.info("Se persiste en BD nuevo usuario");
-        UsuarioNtt usuarioNtt = usuariosMapper.fromRequestToNtt(usuarioRequestDto);
+        final UsuarioNtt usuarioNtt = usuariosMapper.fromRequestToNtt(usuarioRequestDto);
 
-        if(usuarioRequestDto.getContrasena()!= null && !usuarioRequestDto.getContrasena().isBlank()){
+        if (usuarioRequestDto.getContrasena() != null
+                && !usuarioRequestDto.getContrasena().isBlank()) {
             usuarioNtt.setContrasena(BcryptUtil.bcryptHash(usuarioRequestDto.getContrasena()));
         }
 
@@ -78,7 +81,7 @@ public class UsuariosServiceImpl implements UsuariosService {
         //No se envia kafka
 
         // Se retorna datos a Controller
-        UsuarioResponseDto usuarioResponseDto = usuariosMapper.fromNttToDto(usuarioNtt);
+        final UsuarioResponseDto usuarioResponseDto = usuariosMapper.fromNttToDto(usuarioNtt);
 
         return Optional.of(usuarioResponseDto);
     }
@@ -95,7 +98,7 @@ public class UsuariosServiceImpl implements UsuariosService {
 
     @Override
     public void actualizarUsuarioNotificado(Long id) {
-        log.info("Iniciando actualizarUsuarioNotificado() id: {}",id);
+        log.info("Iniciando actualizarUsuarioNotificado() id: {}", id);
         usuariosRepository.findByIdOptional(id)
             .ifPresentOrElse(
                     usuarioNtt -> {
@@ -103,7 +106,8 @@ public class UsuariosServiceImpl implements UsuariosService {
                         usuariosRepository.persist(usuarioNtt);
                     },
                     () -> {
-                        throw new RuntimeException("No se pudo actualzar estado de notificado de nuevo usuario");
+                        throw new RuntimeException("No se pudo actualzar estado de notificado " +
+                                                    "de nuevo usuario");
                     });
     }
 }

@@ -1,18 +1,19 @@
 package org.arones.controller;
 
 
+import java.net.URI;
+import java.util.List;
+
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.arones.contract.ms.users.model.UsuarioRequestDto;
 import org.arones.contract.ms.users.model.UsuarioResponseDto;
+import org.arones.contract.ms.users.resources.UsuariosResource;
 import org.arones.service.UsuariosService;
 import org.jboss.resteasy.reactive.RestResponse;
-import org.arones.contract.ms.users.resources.UsuariosResource;
 
-import java.net.URI;
-import java.util.List;
 
 @RequiredArgsConstructor(onConstructor_ = @Inject)
 @Slf4j
@@ -34,7 +35,7 @@ public class UsuariosResourceImpl implements UsuariosResource {
                 .map(usuarioResponseDto -> {
                     return RestResponse.ResponseBuilder
                             .create(RestResponse.Status.CREATED, usuarioResponseDto)
-                            .location(URI.create("/usuarios/"+usuarioResponseDto.getId()))
+                            .location(URI.create("/usuarios/" + usuarioResponseDto.getId()))
                             .build();
                 }).orElse(RestResponse.status(RestResponse.Status.BAD_REQUEST));
     }
@@ -47,7 +48,7 @@ public class UsuariosResourceImpl implements UsuariosResource {
                 .map(usuarioResponseDto -> {
                     return RestResponse.ResponseBuilder
                             .create(RestResponse.Status.CREATED, usuarioResponseDto)
-                            .location(URI.create("/usuarios/"+usuarioResponseDto.getId()))
+                            .location(URI.create("/usuarios/" + usuarioResponseDto.getId()))
                             .build();
                 }).orElse(RestResponse.status(RestResponse.Status.BAD_REQUEST));
     }
